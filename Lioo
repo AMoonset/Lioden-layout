@@ -1,0 +1,111 @@
+:root{
+  --bg-image: url("https://imgur.com/gallery/pixel-gif-Eb24nxg#jiu0U9r");
+  --bg-color: #0f0f14;      /* shows while image loads */
+  --text: #eee;
+  --muted: #b9bcc6;
+  --accent: #ffd166;        /* link/buttons */
+  --card: rgba(0,0,0,.45);  /* panels */
+  --card-border: rgba(255,255,255,.08);
+  --radius: 10px;
+  --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Global */
+body{
+  background: var(--bg-color) fixed center/cover no-repeat;
+  background-image: var(--bg-image);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+/* Links */
+a{ color: var(--accent); text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+/* Hide some default clutter (optional, un-comment lines you want) */
+/* #header { display:none !important; } */
+/* .breadcrumb { display:none !important; } */
+/* #leftcol { display:none !important; }    /* removes sidebar — only if you prefer a clean look */
+/* #rightcol { display:none !important; }   /* same note as above */
+
+/* Main containers (these IDs/class names are typical on the Den page) */
+#main{ 
+  max-width: 1100px; 
+  margin: 0 auto; 
+  padding: 12px; 
+}
+
+#main .container, 
+#content, 
+.table, 
+.table .item, 
+.box, 
+.feature, 
+.comment, 
+.news, 
+.cave-grid, 
+.mound-grid{
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+/* Headings */
+h1, h2, h3{ color: var(--text); letter-spacing: .5px; }
+h1{ font-size: 1.8rem; margin: 10px 0; }
+h2{ font-size: 1.3rem; margin: 10px 0; }
+
+/* Buttons (covers many default button classes) */
+button, 
+input[type="submit"], 
+.input[type="button"], 
+.btn, 
+a.button{
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover,
+input[type="submit"]:hover,
+.btn:hover,
+a.button:hover{
+  background: var(--accent);
+  color: #111;
+}
+
+/* Tables (dens, caves, etc.) */
+table{
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td{
+  border-bottom: 1px solid var(--card-border);
+  padding: 8px;
+  color: var(--text);
+}
+th{ color: var(--muted); font-weight: 600; }
+
+/* Images (banners, decor) */
+img{ max-width: 100%; height: auto; border-radius: 6px; }
+
+/* “Hero” section if you add one in your Territory Description */
+.den-hero{
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: linear-gradient( to bottom, rgba(0,0,0,.35), rgba(0,0,0,.15) );
+  border-radius: var(--radius);
+}
+
+/* Small text blocks (notes, disclaimers) */
+.small, .muted, .note{ color: var(--muted); }
+
+/* Mobile tweaks */
+@media (max-width: 800px){
+  #main{ padding: 8px; }
+  .den-hero{ padding: 12px; }
+}
